@@ -1,0 +1,14 @@
+# Private documents and the index built from them must never be committed
+data/*
+!data/sample.md
+storage/
+
+# Secrets and local environment
+.env
+.venv/
+.claude/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
