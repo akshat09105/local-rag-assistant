@@ -12,3 +12,4 @@ storage/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+storage_public/
