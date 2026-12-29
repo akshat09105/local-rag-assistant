@@ -1,0 +1,25 @@
+services:
+  ollama:
+    image: ollama/ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: 24h
+    volumes:
+      - models:/root/.ollama
+  api:
+    build: ..
+    restart: unless-stopped
+    depends_on: [ollama]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      ALLOWED_ORIGINS: https://akshat-gupta.in,https://www.akshat-gupta.in
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${CHAT_DOMAIN:-api.akshat-gupta.in} --to api:8000
+    volumes:
+      - caddy:/data
+volumes:
+  models:
+  caddy:

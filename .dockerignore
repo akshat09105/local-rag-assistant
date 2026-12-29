@@ -1,0 +1,7 @@
+*
+!requirements-api.txt
+!config.py
+!ingest.py
+!api.py
+!rag
+!data_public
